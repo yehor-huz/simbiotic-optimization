@@ -9,7 +9,7 @@ def initPopulation(function : TestFunction, popSize):
         )
         return sorted(population, key=lambda x: function(*x))
         
-def symbiotic(population, function):
+def symbiotic(population, function, bf1=[1,3], bf2=[1,3]):
     rng = np.random.default_rng()
 
     population = np.array(population)
@@ -31,8 +31,8 @@ def symbiotic(population, function):
         return randomShuffledIdx
 
     #Mutualism
-    BF1 = rng.integers(1, 3, size=(popSize, 1))
-    BF2 = rng.integers(1, 3, size=(popSize, 1))
+    BF1 = rng.integers(bf1[0],bf1[1], size=(popSize, 1))
+    BF2 = rng.integers(bf2[0],bf2[1], size=(popSize, 1))
     j = getRandomCombination(idx)
     Xj = Xi[j]
 
@@ -78,9 +78,3 @@ def symbiotic(population, function):
 
     return new_population[idx_new]
     
-popSize = 30
-iterations = 10
-population = initPopulation(Easom(), popSize)
-for i in range(iterations):
-    population = symbiotic(population, Easom())
-print(population[0])
